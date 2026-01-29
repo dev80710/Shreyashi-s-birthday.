@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Shreyashi 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+        overflow: hidden;
+    }
+
+    /* POPUP */
+    #popup {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .popup-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        animation: pop 0.6s ease;
+    }
+
+    .popup-box h2 {
+        color: #ff5da2;
+        margin-bottom: 20px;
+    }
+
+    .popup-box button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background: #ff5da2;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .popup-box button:hover {
+        background: #ff2f8f;
+        transform: scale(1.05);
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    /* BIRTHDAY PAGE */
+    #birthdayPage {
+        display: none;
+        height: 100vh;
+        text-align: center;
+        padding-top: 50px;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 48px;
+        color: #ff2f8f;
+        text-shadow: 2px 2px #fff;
+        margin-bottom: 20px;
+    }
+
+    .photo {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 6px solid #ff5da2;
+        object-fit: cover;
+        background: #fff;
+    }
+
+    p {
+        font-size: 20px;
+        color: #444;
+        margin-top: 15px;
+    }
+
+    /* FLOWERS */
+    .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div id="popup">
+    <div class="popup-box">
+        <h2>🎁 A little surprise for you 💖</h2>
+        <button onclick="showBirthday()">Click for Surprise</button>
+    </div>
+</div>
+
+<!-- BIRTHDAY PAGE -->
+<div id="birthdayPage">
+    <h1>🎉 VERY VERY HAPPY BIRTHDAY 🎉<br>Shreyashi 💕</h1>
+
+    <!-- CHANGE IMAGE SOURCE HERE -->
+    <img src="shreyoshi.jpg" alt="Shreyashi" class="photo">
+
+    <p>May your day be filled with smiles, love, and lots of happiness 🌸💫</p>
+</div>
+
+<script>
+    function showBirthday() {
+        document.getElementById("popup").style.display = "none";
+        document.getElementById("birthdayPage").style.display = "block";
+        createFlowers();
+    }
+
+    function createFlowers() {
+        const flowers = ["🌸","🌼","🌷","💐","🌺"];
+        for (let i = 0; i < 30; i++) {
+            let flower = document.createElement("div");
+            flower.className = "flower";
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + "vw";
+            flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+            document.body.appendChild(flower);
+        }
+    }
+</script>
+
+</body>
+</html>
